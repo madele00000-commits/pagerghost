@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171520">
+  <title>PagerGhost — Incident pager</title>
+  <script type="module" crossorigin src="./assets/index-CftRFuTn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbolwY8y.css">
+</head>
+<body>
+  <main class="pager">
+    <header class="face">
+      <div class="branding">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> GHOST SIGNAL SYSTEMS</p>
+        <h1>Pager<span>Ghost</span></h1>
+      </div>
+      <span class="tag">PG · 01</span>
+    </header>
+    <section class="screen" aria-labelledby="screen-title">
+      <div class="screen-header"><h2 id="screen-title">Shift console</h2><span class="screen-label">SIMULATION</span><button type="button" id="backlight" aria-label="LCD backlight" aria-pressed="false" title="LCD backlight">LCD</button></div>
+      <p class="intro">A second life for the pager. Rehearse an alert storm, triage the signal, and hand off the shift.</p>
+      <div class="meters" aria-label="Drill totals">
+        <div><strong id="processed">00</strong><span>Incoming alerts</span></div>
+        <div><strong id="unique">00</strong><span>Unique incidents</span></div>
+        <div><strong id="open">00</strong><span>Awaiting ACK</span></div>
+      </div>
+      <p class="status" id="status" role="status">Standby — ready to replay.</p>
+    </section>
+    <div class="controls">
+      <button type="button" id="replay"><span aria-hidden="true">▶</span> Replay alert storm</button>
+      <button type="button" id="export" class="secondary" aria-disabled="true" aria-describedby="export-hint">Export handoff <span aria-hidden="true">↓</span></button>
+    </div>
+    <p id="export-hint" class="hint">Replay alerts to unlock the handoff.</p>
+    <p id="warning" class="warning" role="status" hidden></p>
+    <section class="queue" aria-labelledby="queue-title">
+      <h2 id="queue-title">Incident inbox</h2>
+      <p id="empty" class="empty">No signals received. Start the demo to see duplicate alerts collapse into incidents.</p>
+      <ul id="inbox"></ul>
+    </section>
+    <footer><span>LOCAL MODE / NO NETWORK REQUIRED FOR THE DRILL</span><span>VOLUNTEER OPERATIONS</span></footer>
+  </main>
+</body>
+</html>
