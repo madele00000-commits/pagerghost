@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify PagerGhost",
+      "trigger": "PostFileSave",
+      "matcher": "src/browser/backlight\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm test && npm run build"
+      }
+    }
+  ]
+}

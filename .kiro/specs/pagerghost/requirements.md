@@ -47,3 +47,15 @@ PagerGhost revives the pager as a browser-based incident inbox for volunteer ope
 1. WHEN the operator exports the handoff, THE PagerGhost app SHALL download a plain-text file that lists each incident's service, priority, alert count, latest observed timestamp, and acknowledgment state.
 2. WHEN no incidents exist, THE PagerGhost app SHALL explain why the handoff is unavailable instead of downloading an empty file.
 3. THE PagerGhost app SHALL require no accounts, remote runtime APIs, or paid services for replay, triage, persistence, or export.
+
+### Requirement 5: Toggle the LCD backlight
+
+**User Story:** As a volunteer operator, I want to switch the console to a backlit green-phosphor palette so that I can read the screen in dim conditions.
+
+#### Acceptance Criteria
+
+1. WHEN the operator activates the backlight toggle, THE PagerGhost app SHALL switch the shift console screen to a green-phosphor palette with readable contrast and mark the button as pressed.
+2. WHEN the operator deactivates the backlight toggle, THE PagerGhost app SHALL restore the original console palette and mark the button as not pressed.
+3. THE backlight toggle SHALL be operable by keyboard, expose its state via aria-pressed, and default to off on first load.
+4. THE backlight preference SHALL persist across page reloads without affecting inbox state, triage, or the handoff export.
+5. WHEN browser storage is unavailable, THE backlight toggle SHALL still work for the current session and silently skip persistence.

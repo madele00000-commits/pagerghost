@@ -1,6 +1,7 @@
 import { acknowledge, handoff, keyOf, newInbox, receive, sorted, type Incident } from './domain/inbox.js';
 import { load, save } from './browser/storage.js';
 import { storm } from './demo/storm.js';
+import { loadBacklight, saveBacklight } from './browser/backlight.js';
 
 function required<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -14,6 +15,8 @@ const list = required<HTMLUListElement>('inbox');
 const status = required('status');
 const warning = required('warning');
 const local = () => window.localStorage;
+const backlightBtn = required<HTMLButtonElement>('backlight');
+let backlightOn = loadBacklight(local);
 
 const restored = load(local);
 let inbox = restored.inbox ?? newInbox();
@@ -106,6 +109,18 @@ exportButton.addEventListener('click', () => {
   if (timer === undefined) status.textContent = 'Shift handoff exported.';
 });
 
+function applyBacklight() {
+  document.body.classList.toggle('backlight-on', backlightOn);
+  backlightBtn.setAttribute('aria-pressed', String(backlightOn));
+}
+
+backlightBtn.addEventListener('click', () => {
+  backlightOn = !backlightOn;
+  saveBacklight(local, backlightOn);
+  applyBacklight();
+});
+
 if (restored.inbox) status.textContent = 'Saved inbox restored.';
 showWarning(restored.warning);
 render();
+applyBacklight();
